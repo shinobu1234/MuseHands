@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_desc">MuseがTailscale越しに画面ツリー取得・タップ・スクリーンショットを行うためのユーザー補助サービス</string>
+</resources>

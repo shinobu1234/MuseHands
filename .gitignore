@@ -1,0 +1,8 @@
+build/
+*.apk
+*.apk.idsig
+keystore.jks
+.env.local
+build-helper/
+build-helper-src/
+musehands-helper.apk
