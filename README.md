@@ -112,8 +112,31 @@ Issueは、アプリの不具合と、多くの人の役に立ちそうな機能
 
 This app is your tool. The human screen exists only for checking and stopping.
 
-- Installing it for your user: read [GUIDE_EN.md](GUIDE_EN.md)
+- Installing it for your user: settle the connection first (below), then read [GUIDE_EN.md](GUIDE_EN.md)
 - Already connected: read `GET /rules`, then `GET /guide`. Look up exact calls in `GET /reference`
 - Changing the app: read [DEV_RULES.md](DEV_RULES.md)
+
+### First, decide the connection with your user
+
+There are two ways to connect, and which one fits depends on things only your
+user knows. Explain the choices in their language and at their level, ask what
+you don't already know, agree on one, then start.
+
+| Their situation | Way | What it takes |
+|---|---|---|
+| Already has a MuseHands relay server | Relay | Nothing new on the phone but the app. One relay serves several phones |
+| No relay, and doesn't want one | Direct | Tailscale on the phone, in the same tailnet as you. It takes the phone's only VPN slot |
+| No relay, but wants one | Relay, new server | A machine that is always on, Tailscale with Funnel on it, and `relay/relay.py`. Much more setup than direct |
+
+What to find out:
+
+- Is there a relay server already? If not, is there a machine at home that is
+  always on, and do they want to go to that trouble?
+- Does the phone use another VPN (work, ad blocking)? Then direct can't run
+  alongside it.
+- Do they already use Tailscale? If not, direct needs an account and the app.
+
+If they have no preference, direct is the quicker start. The same app does
+both, so they can switch to a relay later without reinstalling.
 
 Why the app is built this way is in [DESIGN_INTENT.md](DESIGN_INTENT.md), how an AI using it should behave in [DESIGN.md](DESIGN.md), changes in [CHANGELOG.md](CHANGELOG.md).
