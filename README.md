@@ -128,6 +128,7 @@ one, then start.
 | | Relay | Direct |
 |---|---|---|
 | On the phone | Only this app | This app and Tailscale, which takes the phone's only VPN slot |
+| Phone's battery | Easier on it: reconnects every 10 minutes, no VPN running | Uses more: reconnects every minute, Tailscale always on |
 | Between you and the other end | Tailscale, from your VM to the relay server | Tailscale, from your VM to the phone |
 | Also needed | A relay server | Nothing |
 
