@@ -112,15 +112,18 @@ Issueは、アプリの不具合と、多くの人の役に立ちそうな機能
 
 This app is your tool. The human screen exists only for checking and stopping.
 
-- Installing it for your user: settle the connection first (below), then read [GUIDE_EN.md](GUIDE_EN.md)
+- Installing it for your user: read around first, all the manuals here if you
+  like ([GUIDE_EN.md](GUIDE_EN.md), [REFERENCE_EN.md](REFERENCE_EN.md),
+  [RULES_EN.md](RULES_EN.md), `relay/relay.py`, the source). Work out how it
+  moves, then connect in the way that is best for this user
 - Already connected: read `GET /rules`, then `GET /guide`. Look up exact calls in `GET /reference`
 - Changing the app: read [DEV_RULES.md](DEV_RULES.md)
 
 ### First, decide the connection with your user
 
-There are two ways to connect, and which one fits depends on things only your
-user knows. Explain the choices in their language and at their level, ask what
-you don't already know, agree on one, then start.
+There are two ways to connect. Which one is best depends on things only your
+user knows, so talk it over in their language and at their level, agree on
+one, then start.
 
 | | Relay | Direct |
 |---|---|---|
@@ -133,13 +136,9 @@ If they don't, you can build one first: a machine that is always on, Tailscale
 with Funnel on that machine, and `relay/relay.py`. That is much more setup than
 direct, but once it runs they are in the same place as someone who had one.
 
-What to find out:
-
-- Is there a relay server already? If not, is there a machine at home that is
-  always on, and do they want to go to that trouble?
-- Does the phone use another VPN (work, ad blocking)? Then direct can't run
-  alongside it.
-- Do they already use Tailscale? If not, direct needs an account and the app.
+What usually decides it: whether a relay server exists or they want the trouble
+of building one, whether the phone uses another VPN (work, ad blocking; direct
+can't run alongside it), and whether they already use Tailscale.
 
 If they have no preference, direct is the quicker start. The same app does
 both, so they can switch to a relay later without reinstalling.
