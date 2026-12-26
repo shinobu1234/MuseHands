@@ -122,11 +122,16 @@ There are two ways to connect, and which one fits depends on things only your
 user knows. Explain the choices in their language and at their level, ask what
 you don't already know, agree on one, then start.
 
-| Their situation | Way | What it takes |
+| | Relay | Direct |
 |---|---|---|
-| Already has a MuseHands relay server | Relay | Nothing new on the phone but the app. One relay serves several phones |
-| No relay, and doesn't want one | Direct | Tailscale on the phone, in the same tailnet as you. It takes the phone's only VPN slot |
-| No relay, but wants one | Relay, new server | A machine that is always on, Tailscale with Funnel on it, and `relay/relay.py`. Much more setup than direct |
+| On the phone | Only this app | This app and Tailscale, which takes the phone's only VPN slot |
+| Between you and the other end | Tailscale, from your VM to the relay server | Tailscale, from your VM to the phone |
+| Also needed | A relay server | Nothing |
+
+If they already have a relay server, use it; one relay serves several phones.
+If they don't, you can build one first: a machine that is always on, Tailscale
+with Funnel on that machine, and `relay/relay.py`. That is much more setup than
+direct, but once it runs they are in the same place as someone who had one.
 
 What to find out:
 
